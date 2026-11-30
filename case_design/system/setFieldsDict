@@ -1,0 +1,39 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      setFieldsDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// start like a shock tube: reservoir gas (p0, T0) up to the throat, gas at the
+// back pressure downstream of it. Removing this "diaphragm" at t = 0 starts the
+// nozzle; the starting shock runs out through the exit.
+defaultFieldValues
+(
+    volVectorFieldValue U (0 0 0)
+    volScalarFieldValue T 300
+    volScalarFieldValue p 100000
+);
+
+regions
+(
+    boxToCell
+    {
+        box (0.2 -1 -1) (10 1 1);
+        fieldValues
+        (
+            volScalarFieldValue p 9393
+        );
+    }
+);
+
+// ************************************************************************* //

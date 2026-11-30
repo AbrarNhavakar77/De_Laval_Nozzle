@@ -1,0 +1,13 @@
+#!/bin/sh
+# Planar de Laval nozzle, design back pressure: shock-free, perfectly expanded, M_exit = 2.197
+# blueCFD-Core 2024 (OpenFOAM-12), foamRun -solver shockFluid, 4 cores
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+runApplication blockMesh
+runApplication checkMesh
+runApplication setFields
+runApplication decomposePar
+runParallel foamRun
+runApplication reconstructPar
+touch case.foam

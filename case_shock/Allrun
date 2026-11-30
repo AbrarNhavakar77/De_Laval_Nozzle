@@ -1,0 +1,13 @@
+#!/bin/sh
+# Planar de Laval nozzle, pb/p0 = 0.75: normal shock in the diverging part at x = 0.418 m
+# blueCFD-Core 2024 (OpenFOAM-12), foamRun -solver shockFluid, 4 cores
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+runApplication blockMesh
+runApplication checkMesh
+runApplication setFields
+runApplication decomposePar
+runParallel foamRun
+runApplication reconstructPar
+touch case.foam

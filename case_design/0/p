@@ -1,0 +1,60 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// inlet:  stagnation pressure p0 = 100000 Pa (isentropic total pressure, so the inlet
+//         Mach number is set by the nozzle, not imposed)
+// outlet: non-reflecting (waveTransmissive), relaxes to the back pressure pb = 9393 Pa.
+//         Waves leave through it instead of bouncing back into the nozzle.
+dimensions      [1 -1 -2 0 0 0 0];
+
+internalField   uniform 100000;     // setFields lowers x > 0.2 m to pb (see setFieldsDict)
+
+boundaryField
+{
+    inlet
+    {
+        type            totalPressure;
+        rho             none;
+        psi             psi;
+        gamma           1.4;
+        p0              uniform 100000;
+        value           uniform 100000;
+    }
+    outlet
+    {
+        type            waveTransmissive;
+        field           p;
+        psi             psi;
+        gamma           1.4;
+        fieldInf        9393;
+        lInf            0.5;
+        value           uniform 9393;
+    }
+    wall
+    {
+        type            zeroGradient;
+    }
+    symmetry
+    {
+        type            symmetryPlane;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

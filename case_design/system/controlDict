@@ -1,0 +1,50 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// design back pressure: shock-free, perfectly expanded, M_exit = 2.197
+application     foamRun;
+solver          shockFluid;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.02;           // about 10 flow-through times
+
+deltaT          1e-8;
+adjustTimeStep  yes;
+maxCo           0.2;            // 0.5 was unstable on this mesh, 0.2 is safe
+maxDeltaT       1;
+
+writeControl    adjustableRunTime;
+writeInterval   0.002;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    #includeFunc MachNo
+    #includeFunc patchFlowRate(funcName=massFlowInlet, patch=inlet)
+    #includeFunc patchFlowRate(funcName=massFlowOutlet, patch=outlet)
+    // centreline profile, compared with quasi-1D theory afterwards
+    #includeFunc graphUniform(funcName=axis, start=(0 1e-5 0), end=(0.6999989999999999 1e-5 0), nPoints=500, axis=x, fields=(p T U rho))
+}
+
+// ************************************************************************* //
