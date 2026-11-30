@@ -8,13 +8,15 @@ against quasi-one-dimensional isentropic flow with a normal shock. Same mesh, tw
 | `case_design` | 0.09393 | choked throat, shock-free expansion to M = 2.197 at the exit |
 | `case_shock` | 0.75 | choked throat, normal shock at x = 0.418 m, subsonic diffusion to the exit |
 
-![Mach number](results/mach_contours.png)
+<img width="1246" height="783" alt="mach_contours" src="https://github.com/user-attachments/assets/bebc05e1-b574-4028-b49f-d60401846054" />
+
 
 In short: averaged over the cross-section, the CFD Mach number stays within 0.006 of theory on
 average in both cases. The design case gives an exit Mach number of 2.194 against 2.197, and the
 shock case puts the shock at 0.4176 m against 0.418 m. The mass flow is 0.2 % below the choked value.
 
-![back pressure sweep](results/theory_back_pressure_sweep.png)
+<img width="1260" height="1400" alt="theory_back_pressure_sweep" src="https://github.com/user-attachments/assets/2a516427-e272-46c1-9c56-3340c55793e7" />
+
 
 ## 1. Theory
 
@@ -142,7 +144,8 @@ OpenFOAM, as long as the case folders are copied across.
 
 ### Design case, p<sub>b</sub>/p<sub>0</sub> = 0.0939
 
-![design](results/profiles_design.png)
+<img width="1260" height="980" alt="profiles_design" src="https://github.com/user-attachments/assets/55e7073f-a37f-413f-9a8d-403f9ab156c4" />
+
 
 | | CFD | theory |
 |---|---|---|
@@ -162,7 +165,8 @@ out at 2.194. That is the main reason to compare averages with quasi-1D theory, 
 
 ### Shock case, p<sub>b</sub>/p<sub>0</sub> = 0.75
 
-![shock](results/profiles_shock.png)
+<img width="1260" height="980" alt="profiles_shock" src="https://github.com/user-attachments/assets/44a517f4-20d7-49f9-b403-3311c8fad661" />
+
 
 | | CFD | theory |
 |---|---|---|
@@ -176,7 +180,8 @@ The shock is captured in two to three cells, and the jump matches the normal-sho
 The shock is slightly curved: it sits further downstream on the axis than near the wall, which is
 visible in the contour plot. That curvature is real 2D behaviour, not error.
 
-![convergence](results/convergence.png)
+<img width="1680" height="560" alt="convergence" src="https://github.com/user-attachments/assets/db760b7c-1d4e-45e1-9a81-006fe092ff07" />
+
 
 This run was not quite steady at 0.02 s. The centreline shock position was still creeping
 downstream (0.4124, 0.4152 and 0.4194 m at 16, 18 and 20 ms), and the outlet mass flow was still
